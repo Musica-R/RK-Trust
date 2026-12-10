@@ -1,0 +1,70 @@
+import { FaUtensilSpoon, FaBed, FaHammer, FaRupeeSign } from 'react-icons/fa';
+import { useLang } from '../context/LangContext';
+import { donate, home } from '../data/content';
+import { supporters } from '../data/site';
+import PageHero from '../components/PageHero';
+import SectionHead from '../components/SectionHead';
+import Reveal from '../components/Reveal';
+import { SplitText, Lines } from '../components/TextFx';
+import BankCard from '../components/BankCard';
+import Marquee from '../components/Marquee';
+
+const wayIcons = { meal: FaUtensilSpoon, room: FaBed, build: FaHammer, money: FaRupeeSign };
+
+export default function Donate() {
+  const { t } = useLang();
+  return (
+    <>
+      <PageHero title={donate.hero} sub={donate.heroSub} bg={21} />
+
+      <section className="sec">
+        <div className="container">
+          <SectionHead title={t(donate.waysTitle)} text={t(home.giveText)} />
+          <div className="svc-g four">
+            {home.ways.map((w, i) => {
+              const Ic = wayIcons[w.k];
+              return (
+                <Reveal as="article" className="svc" key={w.k} delay={i * 100}>
+                  <span className="svc-ic"><Ic /></span><h3>{t(w.title)}</h3><p>{t(w.text)}</p>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sand">
+        <div className="container split2">
+          <div className="copy">
+            <Reveal className="eyebrow">{t(donate.bankTag)}</Reveal>
+            <SplitText as="h2" text={t(donate.bankTitle)} />
+            <Lines text={t(donate.bankText)} className="lead" />
+          </div>
+          <Reveal variant="right"><BankCard /></Reveal>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="container">
+          <SectionHead tag={t(donate.giftsTag)} title={t(donate.giftsTitle)} />
+          <div className="gift-g">
+            {donate.gifts.map((g, i) => (
+              <Reveal className="gift" key={i} delay={(i % 3) * 90}><b>{t(g.i)}</b><span>{g.f}</span></Reveal>
+            ))}
+          </div>
+          <div className="grid-2 names">
+            <Reveal className="note-card" variant="left">
+              <h3>{t(donate.monthlyLabel)}</h3>
+              <p>{donate.monthly.join(' • ')}</p>
+            </Reveal>
+            <Reveal className="note-card tint" variant="right">
+              <h3>{t(donate.riceLabel)}</h3>
+              <p>{donate.rice.join(' • ')}</p>
+            </Reveal>
+          </div>
+        </div>
+        <Marquee className="sup" items={supporters} speed={60} />
+      </section>
+    </>
+  );
+}
