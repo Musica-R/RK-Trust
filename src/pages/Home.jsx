@@ -25,7 +25,7 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero">
-        <video className="hero-vid" src={video(1)} autoPlay muted loop playsInline preload="metadata" />
+        <video className="hero-vid" src={video(4)} autoPlay muted loop playsInline preload="metadata" />
         <div className="hero-shade" />
         <div className="container hero-in">
           <div className="hero-txt">
