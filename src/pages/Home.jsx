@@ -107,7 +107,7 @@ export default function Home() {
             <Reveal className="btn-row"><Link to="/gallery" className="btn btn-green">{t(ui.photos)} / {t(ui.videos)} <FiArrowRight /></Link></Reveal>
           </div>
           <Reveal variant="right" className="vid-frame">
-            <video src={video(2)} controls playsInline preload="metadata" />
+            <img src="/assets/74.jpeg" />
           </Reveal>
         </div>
       </section>

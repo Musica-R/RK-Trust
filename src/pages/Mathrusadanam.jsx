@@ -51,7 +51,7 @@ export default function Mathrusadanam() {
             <SplitText as="h2" text={t(mathru.careTitle)} />
             <ul className="checks">{mathru.care.map((c, i) => <Reveal as="li" key={i} delay={i * 90} variant="right"><FaCheckCircle />{t(c)}</Reveal>)}</ul>
           </div>
-          <Reveal variant="left" className="arch-wrap"><div className="arch"><Img n={8} alt="" /></div></Reveal>
+          <Reveal variant="left" className="arch-wrap"><div className="arch"><Img n={73} alt="" /></div></Reveal>
         </div>
       </section>
 
