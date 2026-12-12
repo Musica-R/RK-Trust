@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { FaSpa, FaHandHoldingHeart } from 'react-icons/fa';
+import { FaHandHoldingHeart } from 'react-icons/fa';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { useLang } from '../context/LangContext';
 import { brand, ui } from '../data/content';
@@ -28,7 +28,16 @@ export default function Navbar() {
     <header className={`nav ${sc ? 'sc' : ''}`}>
       <div className="container nav-in">
         <Link to="/" className="brand" aria-label={t(brand.name)}>
-          <span className="brand-ic"><FaSpa /></span>
+          <span
+            className="brand-ic"
+            style={{ background: '#fff', overflow: 'hidden', padding: 0 }}
+          >
+            <img
+              src="/assets/logo.jpg"
+              alt={t(brand.name)}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </span>
           <span className="brand-t">
             <b>{t(brand.name)}</b>
             <small>{t(brand.short)}</small>

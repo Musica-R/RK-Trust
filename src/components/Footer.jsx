@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaSpa, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaHandHoldingHeart, FaLandmark } from 'react-icons/fa';
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaHandHoldingHeart, FaLandmark } from 'react-icons/fa';
 import { FiArrowRight } from 'react-icons/fi';
 import { useLang } from '../context/LangContext';
 import { brand, ui, footer, home } from '../data/content';
@@ -26,7 +26,16 @@ export default function Footer() {
       <div className="container ft-grid">
         <div className="ft-col ft-about">
           <Link to="/" className="brand">
-            <span className="brand-ic"><FaSpa /></span>
+            <span
+              className="brand-ic"
+              style={{ background: '#fff', overflow: 'hidden', padding: 0 }}
+            >
+              <img
+                src="/assets/logo.jpg"
+                alt={t(brand.name)}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </span>
             <span className="brand-t"><b>{t(brand.name)}</b><small>{t(brand.short)}</small></span>
           </Link>
           <p>{t(footer.about)}</p>
