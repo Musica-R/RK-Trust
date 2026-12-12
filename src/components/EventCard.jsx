@@ -13,7 +13,7 @@ export default function EventCard({ e, i = 0 }) {
     <Reveal as="article" className="ev" delay={(i % 3) * 90}>
       <div className="ev-img">
         <Img n={e.img} alt={t(e.title)} />
-        <span className="ev-cat">{t(cats[e.cat])}</span>
+        {/* <span className="ev-cat">{t(cats[e.cat])}</span> */}
       </div>
       <div className="ev-b">
         <time dateTime={e.d}><FaRegCalendarAlt /> {fmtDate(e.d, lang)}</time>
