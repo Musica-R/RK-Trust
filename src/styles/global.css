@@ -27,9 +27,13 @@
   padding: 0
 }
 
+/* FIX: overflow must be set on BOTH html and body, otherwise mobile browsers still scroll sideways */
 html {
   scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%
+  -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden
 }
 
 body {
@@ -38,6 +42,8 @@ body {
   background: var(--paper);
   line-height: 1.75;
   font-size: 16px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden
 }
 
@@ -2398,5 +2404,169 @@ html[lang=ml] .hero-h {
   .note-card,
   .card-adm {
     padding: 24px
+  }
+}
+
+/* =========================================================
+   MOBILE OVERFLOW FIXES (all pages) — keep at END of file
+   ========================================================= */
+
+/* the React root must never be wider than the screen */
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden
+}
+
+@supports (overflow: clip) {
+
+  html,
+  body,
+  #root {
+    overflow-x: clip
+  }
+}
+
+/* media can never be wider than its parent; images keep their ratio */
+img,
+video,
+iframe,
+svg,
+canvas {
+  max-width: 100%
+}
+
+img,
+video {
+  height: auto
+}
+
+/* grid / flex children may shrink instead of forcing the page wider */
+.split2>*,
+.grid-2>*,
+.give-g>*,
+.gov-2>*,
+.svc-g>*,
+.ev-g>*,
+.stats-g>*,
+.gal>*,
+.gov-g>*,
+.day-g>*,
+.rec-g>*,
+.gift-g>*,
+.ft-grid>*,
+.vid-g>*,
+.ct-g>*,
+.facts>*,
+.form .two>*,
+.container>*,
+.nav-in>*,
+.copy {
+  min-width: 0
+}
+
+/* long words, Malayalam text, emails and bank numbers wrap instead of pushing out */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+small,
+td,
+th,
+.ft-ct a,
+.ct-card a,
+.bk-row strong,
+.ft-bank b {
+  overflow-wrap: anywhere;
+  word-wrap: break-word
+}
+
+.btn {
+  max-width: 100%
+}
+
+/* wide tables scroll inside themselves, not the page */
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch
+}
+
+/* marquee tracks and carousels are meant to be wider than the screen: clip them */
+.mq,
+.car-vp {
+  max-width: 100%;
+  overflow: hidden
+}
+
+/* slide-in animations start off-screen: smaller offset on tablets/phones, and nothing sticks out */
+@media (max-width:1024px) {
+  .rv-left {
+    transform: translateX(-24px)
+  }
+
+  .rv-right {
+    transform: translateX(24px)
+  }
+
+  .rv.in {
+    transform: none
+  }
+
+  .arch-wrap {
+    padding-inline: 12px
+  }
+
+  .arch-wrap::before {
+    inset: -10px 10px 10px -10px
+  }
+}
+
+@media (max-width:768px) {
+
+  .container,
+  .container.narrow {
+    width: 92%;
+    max-width: 92%
+  }
+
+  .hero,
+  .phero,
+  .sec,
+  .stats,
+  .ft {
+    max-width: 100%;
+    overflow-x: clip
+  }
+
+  .badge {
+    right: 0
+  }
+
+  .hero-h,
+  html[lang=ml] .hero-h {
+    word-break: break-word
+  }
+
+  .hero-motto {
+    padding-inline: 4%;
+    text-align: center
+  }
+}
+
+@media (max-width:420px) {
+
+  .container,
+  .container.narrow {
+    width: 90%;
+    max-width: 90%
+  }
+
+  .btn-row>*,
+  .btn {
+    max-width: 100%
   }
 }
