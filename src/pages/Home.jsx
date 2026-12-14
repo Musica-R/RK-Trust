@@ -14,6 +14,7 @@ import Marquee from '../components/Marquee';
 import Img from '../components/Img';
 import BankCard from '../components/BankCard';
 import { fmtDate } from '../components/EventCard';
+import AutoPauseVideo from '../components/AutoPauseVideo';
 
 const svcIcons = { food: FaUtensils, care: FaUserMd, spirit: FaOm, wellness: FaSpa, community: FaUsers, outreach: FaHandHoldingHeart };
 const wayIcons = { meal: FaUtensilSpoon, room: FaBed, build: FaHammer, money: FaRupeeSign };
@@ -151,7 +152,9 @@ export default function Home() {
             <Reveal className="btn-row"><Link to="/amrutha-sadanam" className="btn btn-green">{t(ui.learn)} <FiArrowRight /></Link></Reveal>
           </div>
           <Reveal variant="right" className="arch-wrap light">
-            <div className="arch"><Img n={40} alt={t(ui.nav.amrutha)} /></div>
+            <div className="arch">
+             <AutoPauseVideo src={video(2)} controls playsInline preload="metadata" aria-label={t(ui.nav.amrutha)} />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -180,7 +183,7 @@ export default function Home() {
       {/* SUPPORTERS */}
       <section className="sec sand slim">
         <div className="container"><SectionHead tag={t(home.supTag)} title={t(home.supTitle)} /></div>
-        <Marquee className="sup" items={supporters} speed={60} />
+        <Marquee className="sup" items={supporters.map((x) => t(x))} speed={60} />
       </section>
     </>
   );

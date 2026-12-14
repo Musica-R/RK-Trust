@@ -1,0 +1,103 @@
+/* ---------- Video inside the arch frame (Amrutha section on Home) ---------- */
+.arch video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* ---------- Home page stats: numbers ---------- */
+.stats .stat strong {
+  display: block;
+  font-size: clamp(32px, 3vw, 40px);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--teal);
+  font-variant-numeric: lining-nums; /* full-height digits instead of old-style small ones */
+}
+
+/* the Counter renders the number inside a <span>; stop it inheriting the label style */
+.stats .stat strong span {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* only the label under the number */
+.stats .stat > span {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .stats .stat strong {
+    font-size: 34px;
+  }
+  .stats .stat > span {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- Floating WhatsApp + Call above the back-to-top arrow ---------- */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fab-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fab-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.fab-wa {
+  background: #25d366;
+}
+
+.fab-call {
+  background: #0d6b52;
+  font-size: 19px;
+}
+
+/* the arrow now lives inside the stack, so it is no longer fixed on its own */
+.fab .totop {
+  position: static;
+}
+
+.fab .totop:not(.on) {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .fab {
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+
+  .fab-btn,
+  .fab .totop {
+    width: 44px;
+    height: 44px;
+  }
+}

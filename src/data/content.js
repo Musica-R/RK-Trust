@@ -64,7 +64,7 @@ export const home = {
   checks: [
     b('Open to women above 50, regardless of caste or religion', '50 വയസ്സിനു മുകളിലുള്ള അമ്മമാർക്ക് ജാതി–മത ഭേദമില്ലാതെ പ്രവേശനം'),
     b('Vegetarian meals, regular doctor visits and a care wing for bedridden mothers', 'സസ്യാഹാരം, ഡോക്ടർ സന്ദർശനം, കിടപ്പുരോഗികൾക്കായി പ്രത്യേക പരിചരണ കെട്ടിടം'),
-    b('Prayer, satsang, festivals and yoga every week of the year', 'വർഷം മുഴുവൻ പ്രാർത്ഥന, സത്സംഗം, ആഘോഷങ്ങൾ, യോഗ'),
+    b('Prayer, satsang, festivals and yoga throughout the year', 'വർഷം മുഴുവൻ പ്രാർത്ഥനകൾ, സത്സംഗം, ഉത്സവങ്ങൾ, യോഗ എന്നിവ.'),
   ],
   badge: b('Since 2012', '2012 മുതൽ'),
   svcTag: b('How we care', 'ഞങ്ങളുടെ പരിചരണം'),
@@ -98,7 +98,7 @@ export const home = {
   giveTitle: b('Your kindness keeps this home running', 'നിങ്ങളുടെ കരുണയാണ് ഈ വീടിന്റെ ശക്തി'),
   giveText: b('Daily expenses depend entirely on the generosity of well-wishers. Every contribution is eligible for 80G tax benefit.', 'ദൈനംദിന ചെലവുകൾ പൂർണ്ണമായും നല്ലവരായ സജ്ജനങ്ങളുടെ സംഭാവനയെ ആശ്രയിച്ചാണ്. എല്ലാ സംഭാവനകൾക്കും 80G നികുതി ഇളവ് ലഭിക്കും.'),
   ways: [
-    { k: 'meal', title: b('Sponsor a day’s meals', 'ഒരു ദിവസത്തെ അന്നദാനം'), text: b('On a birthday, wedding, anniversary or memorial day.', 'പിറന്നാൾ, വിവാഹം, വിവാഹ വാർഷികം, ശ്രാദ്ധം, ഓർമ്മ ദിവസം.') },
+    { k: 'meal', title: b('Sponsor a day’s meals', 'ഒരു ദിവസത്തെ അന്നദാനം'), text: b('On a birthday, wedding, anniversary or memorial day.', 'പിറന്നാൾ, വിവാഹം, വിവാഹ വാർഷികം, ഓർമ്മ ദിവസം.') },
     { k: 'room', title: b('Sponsor a memorial room', 'സ്മാരക മുറി'), text: b('Keep the memory of your parents alive at Amrutha Sadanam.', 'മാതാപിതാക്കളുടെ ഓർമ്മയ്ക്കായി അമൃത സദനത്തിൽ ഒരു മുറി.') },
     { k: 'build', title: b('Give building materials', 'നിർമ്മാണ സാമഗ്രികൾ'), text: b('Cement, steel and more for the new building.', 'പുതിയ കെട്ടിടത്തിനുള്ള സിമന്റ്, കമ്പി തുടങ്ങിയവ.') },
     { k: 'money', title: b('Give what you can', 'കഴിയുന്ന തുക'), text: b('Any amount, by bank transfer.', 'ബാങ്ക് ട്രാൻസ്ഫർ വഴി ഏത് തുകയും.') },
@@ -259,7 +259,7 @@ export const amrutha = {
 
 /* ───────── DONATE ───────── */
 export const donate = {
-  hero: b('Support our work', 'ഞങ്ങളെ സഹായിക്കൂ'),
+  hero: b('Support our work', 'ഞങ്ങളുടെ പ്രവർത്തനത്തെ പിന്തുണയ്ക്കുക'),
   heroSub: b('Your gift feeds, heals and shelters', 'നിങ്ങളുടെ സംഭാവന ഭക്ഷണവും ചികിത്സയും അഭയവുമാകുന്നു'),
   waysTitle: b('Choose how you want to give', 'എങ്ങനെ സഹായിക്കണമെന്ന് തിരഞ്ഞെടുക്കൂ'),
   bankTag: b('Bank details', 'ബാങ്ക് വിവരങ്ങൾ'),
