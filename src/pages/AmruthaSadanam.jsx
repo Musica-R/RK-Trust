@@ -18,7 +18,7 @@ export default function AmruthaSadanam() {
 
       <section className="sec">
         <div className="container split2">
-          <Reveal variant="left" className="arch-wrap light"><div className="arch"><Img n={40} alt={t(amrutha.hero)} /></div></Reveal>
+          <Reveal variant="left" className="arch-wrap light"><div className="arch"><Img n={77} alt={t(amrutha.hero)} /></div></Reveal>
           <div className="copy">
             <Reveal className="eyebrow">{t(amrutha.whyTag)}</Reveal>
             <SplitText as="h2" text={t(amrutha.whyTitle)} />

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
 import { useLang } from '../context/LangContext';
-import { contactPage as c } from '../data/content';
+import { contactPage as c, ui } from '../data/content';
 import { contact } from '../data/site';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -26,7 +26,7 @@ export default function Contact() {
               <Reveal className="ct-card" delay={0}><FaMapMarkerAlt /><div><h3>{t(c.addr)}</h3><p>{t(contact.address)}</p></div></Reveal>
               <Reveal className="ct-card" delay={100}><FaPhoneAlt /><div><h3>{t(c.phone)}</h3><p><a href={`tel:+91${contact.phones[0]}`}>{contact.phones[0]}</a> • <a href={`tel:+91${contact.phones[1]}`}>{contact.phones[1]}</a><br />{contact.landline}</p></div></Reveal>
               <Reveal className="ct-card" delay={200}><FaEnvelope /><div><h3>{t(c.mail)}</h3><p><a href={`mailto:${contact.email}`}>{contact.email}</a></p></div></Reveal>
-              <Reveal className="ct-card" delay={300}><FaWhatsapp /><div><h3>WhatsApp</h3><p><a href={contact.whatsapp} target="_blank" rel="noreferrer">+91 {contact.phones[0]}</a></p></div></Reveal>
+              <Reveal className="ct-card" delay={300}><FaWhatsapp /><div><h3>{t(ui.whatsapp)}</h3><p><a href={contact.whatsapp} target="_blank" rel="noreferrer">+91 {contact.phones[0]}</a></p></div></Reveal>
             </div>
             <Lines text={t(c.visit)} className="lead" />
           </div>

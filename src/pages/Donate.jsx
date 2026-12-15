@@ -49,17 +49,17 @@ export default function Donate() {
           <SectionHead tag={t(donate.giftsTag)} title={t(donate.giftsTitle)} />
           <div className="gift-g">
             {donate.gifts.map((g, i) => (
-              <Reveal className="gift" key={i} delay={(i % 3) * 90}><b>{t(g.i)}</b><span>{g.f}</span></Reveal>
+              <Reveal className="gift" key={i} delay={(i % 3) * 90}><b>{t(g.i)}</b><span>{t(g.f)}</span></Reveal>
             ))}
           </div>
           <div className="grid-2 names">
             <Reveal className="note-card" variant="left">
               <h3>{t(donate.monthlyLabel)}</h3>
-              <p>{donate.monthly.join(' • ')}</p>
+              <p>{donate.monthly.map((n) => t(n)).join(' • ')}</p>
             </Reveal>
             <Reveal className="note-card tint" variant="right">
               <h3>{t(donate.riceLabel)}</h3>
-              <p>{donate.rice.join(' • ')}</p>
+              <p>{donate.rice.map((n) => t(n)).join(' • ')}</p>
             </Reveal>
           </div>
         </div>

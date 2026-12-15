@@ -27,10 +27,10 @@ export default function BankCard() {
   return (
     <div className="bk">
       <h3>{t(ui.giveHere)}</h3>
-      <Row label={t(ui.accName)} value={bank.name} />
+      <Row label={t(ui.accName)} value={t(bank.name)} />
       <Row label={t(ui.accNo)} value={bank.account} copy />
       <Row label={t(ui.ifsc)} value={bank.ifsc} copy />
-      <Row label={t(ui.bankName)} value={`${bank.bank}, ${bank.branch}`} />
+      <Row label={t(ui.bankName)} value={`${t(bank.bank)}, ${t(bank.branch)}`} />
       <p className="bk-note">{t(ui.tax80g)}</p>
     </div>
   );

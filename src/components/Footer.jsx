@@ -73,7 +73,7 @@ export default function Footer() {
           <div className="ft-bank">
             <small>{t(ui.giveHere)}</small>
             <b>{bank.account}</b>
-            <span>{bank.ifsc} • {bank.bank}, {bank.branch}</span>
+            <span>{bank.ifsc} • {t(bank.bank)}, {t(bank.branch)}</span>
           </div>
         </div>
       </div>

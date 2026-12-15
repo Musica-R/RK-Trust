@@ -12,11 +12,11 @@ export const contact = {
 };
 
 export const bank = {
-  name: 'Radhakrishna Public Charitable Trust',
+  name: { en: 'Radhakrishna Public Charitable Trust', ml: 'രാധാകൃഷ്ണ പബ്ലിക് ചാരിറ്റബിൾ ട്രസ്റ്റ്' },
   account: '1443101020031',
   ifsc: 'CNRB0001443',
-  bank: 'Canara Bank',
-  branch: 'Kallekkad Branch',
+  bank: { en: 'Canara Bank', ml: 'കാനറ ബാങ്ക്' },
+  branch: { en: 'Kallekkad Branch', ml: 'കല്ലേക്കാട് ശാഖ' },
 };
 
 export const navLinks = [
