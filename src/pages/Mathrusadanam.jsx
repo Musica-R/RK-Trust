@@ -13,7 +13,7 @@ export default function Mathrusadanam() {
   const { t } = useLang();
   return (
     <>
-      <PageHero title={mathru.hero} sub={mathru.heroSub} bg={7} />
+      <PageHero title={mathru.hero} sub={mathru.heroSub} bg={4} />
 
       <section className="sec">
         <div className="container split2">

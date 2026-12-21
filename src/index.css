@@ -13,7 +13,7 @@
   font-size: clamp(32px, 3vw, 40px);
   line-height: 1;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--primary);
   font-variant-numeric: lining-nums; /* full-height digits instead of old-style small ones */
 }
 
@@ -75,7 +75,7 @@
 }
 
 .fab-call {
-  background: #0d6b52;
+  background: var(--primary);
   font-size: 19px;
 }
 

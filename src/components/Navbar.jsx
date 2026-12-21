@@ -28,16 +28,7 @@ export default function Navbar() {
     <header className={`nav ${sc ? 'sc' : ''}`}>
       <div className="container nav-in">
         <Link to="/" className="brand" aria-label={t(brand.name)}>
-          <span
-            className="brand-ic"
-            style={{ background: '#fff', overflow: 'hidden', padding: 0 }}
-          >
-            <img
-              src="/assets/logo.jpg"
-              alt={t(brand.name)}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            />
-          </span>
+          <img className="brand-logo" src="/assets/logo.jpg" alt="" />
           <span className="brand-t">
             <b>{t(brand.name)}</b>
             <small>{t(brand.short)}</small>

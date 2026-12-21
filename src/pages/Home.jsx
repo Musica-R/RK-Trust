@@ -19,27 +19,30 @@ import AutoPauseVideo from '../components/AutoPauseVideo';
 const svcIcons = { food: FaUtensils, care: FaUserMd, spirit: FaOm, wellness: FaSpa, community: FaUsers, outreach: FaHandHoldingHeart };
 const wayIcons = { meal: FaUtensilSpoon, room: FaBed, build: FaHammer, money: FaRupeeSign };
 const moments = events.filter((e) => e.star);
+// photos shown in the "Life at Mathrusadanam" mosaic; captions come from the matching event
+const lifeShots = [14, 53, 66, 86].map((n) => events.find((e) => e.img === n)).filter(Boolean);
 
 export default function Home() {
   const { t, lang } = useLang();
   return (
     <>
       {/* HERO */}
-      <section className="hero">
-        <video className="hero-vid" src={video(4)} autoPlay muted loop playsInline preload="metadata" />
-        <div className="hero-shade" />
-        <div className="container hero-in">
-          <div className="hero-txt">
+      <section className="hx">
+        <div className="hx-photo">
+          <Img n={HERO_IMG} alt={t(brand.short)} eager />
+        </div>
+        <div className="container">
+          <div className="hx-txt">
             <Reveal className="eyebrow light">{t(home.eyebrow)}</Reveal>
-            <SplitText as="h1" className="hero-h" text={t(home.title)} delay={250} step={110} />
-            <Lines className="hero-p" text={t(home.sub)} delay={900} step={260} />
-            <Reveal delay={1500} className="btn-row">
+            <SplitText as="h1" className="hx-h" text={t(home.title)} delay={150} step={90} />
+            <Lines className="hx-p" text={t(home.sub)} delay={500} step={180} />
+            <Reveal delay={800} className="btn-row">
               <Link to="/donate" className="btn btn-green"><FaHandHoldingHeart /> {t(ui.donate)}</Link>
               <Link to="/mathrusadanam" className="btn btn-ghost">{t(ui.explore)} <FiArrowRight /></Link>
             </Reveal>
+            <p className="hx-motto"><b>{t(brand.motto)}</b> {t(brand.mottoMean)}</p>
           </div>
         </div>
-        <div className="hero-motto"><span>{t(brand.motto)}</span><i />{t(brand.mottoMean)}</div>
       </section>
 
       {/* STATS */}
@@ -60,7 +63,7 @@ export default function Home() {
       <section className="sec">
         <div className="container split2">
           <Reveal variant="left" className="arch-wrap">
-            <div className="arch"><Img n={HERO_IMG} alt={t(brand.short)} eager /></div>
+            <div className="arch"><Img n={36} alt={t(brand.short)} /></div>
             <div className="badge"><b>{t(home.badge)}</b><span>{t(brand.short)}</span></div>
           </Reveal>
           <div className="copy">
@@ -81,35 +84,52 @@ export default function Home() {
       <section className="sec sand">
         <div className="container">
           <SectionHead tag={t(home.svcTag)} title={t(home.svcTitle)} />
-          <div className="svc-g">
-            {home.services.map((s, i) => {
-              const Ic = svcIcons[s.k];
-              return (
-                <Reveal as="article" className="svc" key={s.k} delay={(i % 3) * 110}>
-                  <span className="svc-ic"><Ic /></span>
-                  <h3>{t(s.title)}</h3>
-                  <p>{t(s.text)}</p>
-                </Reveal>
-              );
-            })}
+          <div className="ring">
+            <Reveal variant="zoom" className="ring-photo"><Img n={25} alt={t(brand.short)} /></Reveal>
+            {[home.services.slice(0, 3), home.services.slice(3)].map((side, col) => (
+              <ul className={`ring-side ${col ? 'ring-r' : 'ring-l'}`} key={col}>
+                {side.map((s, i) => {
+                  const Ic = svcIcons[s.k];
+                  return (
+                    <Reveal as="li" className="ring-item" key={s.k} delay={i * 110}>
+                      <span className="ring-ic" aria-hidden="true"><Ic /></span>
+                      <div>
+                        <h3>{t(s.title)}</h3>
+                        <p>{t(s.text)}</p>
+                      </div>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            ))}
           </div>
         </div>
       </section>
 
       <Marquee className="green-band" items={[t(brand.motto), t(brand.mottoMean)]} speed={42} />
 
-      {/* VIDEO */}
+      {/* LIFE: photo mosaic */}
       <section className="sec dark">
-        <div className="container split2 rev">
-          <div className="copy">
-            <Reveal className="eyebrow light">{t(home.vidTag)}</Reveal>
-            <SplitText as="h2" text={t(home.vidTitle)} />
-            <Lines text={t(home.vidText)} className="lead" />
-            <Reveal className="btn-row"><Link to="/gallery" className="btn btn-green">{t(ui.photos)} / {t(ui.videos)} <FiArrowRight /></Link></Reveal>
+        <div className="container">
+          <div className="life-head">
+            <div>
+              <Reveal className="eyebrow light">{t(home.vidTag)}</Reveal>
+              <SplitText as="h2" text={t(home.vidTitle)} />
+            </div>
+            <div>
+              <Lines text={t(home.vidText)} className="lead" />
+              <Reveal className="btn-row"><Link to="/gallery" className="btn btn-green">{t(ui.photos)} / {t(ui.videos)} <FiArrowRight /></Link></Reveal>
+            </div>
           </div>
-          <Reveal variant="right" className="vid-frame">
-            <img src="/assets/74.jpeg" />
-          </Reveal>
+          <div className="life-grid">
+            <Reveal variant="zoom" className="life-tile life-big"><Img n={74} alt={t(home.vidTag)} /></Reveal>
+            {lifeShots.map((e, i) => (
+              <Reveal as="figure" variant="zoom" className="life-tile" key={e.img} delay={(i + 1) * 90}>
+                <Img n={e.img} alt={t(e.title)} />
+                <figcaption>{t(e.title)}</figcaption>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

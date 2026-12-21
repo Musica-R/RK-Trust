@@ -13,7 +13,7 @@ export default function Activities() {
   const list = useMemo(() => (cat === 'all' ? events : events.filter((e) => e.cat === cat)), [cat]);
   return (
     <>
-      <PageHero title={heroTitle} sub={heroSub} bg={29} />
+      <PageHero title={heroTitle} sub={heroSub} bg={16} />
       <section className="sec">
         <div className="container">
           <div className="chips" role="tablist">
