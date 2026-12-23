@@ -4,7 +4,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import { useLang } from '../context/LangContext';
 import { brand, ui, home, events, cats } from '../data/content';
 import { supporters } from '../data/site';
-import { HERO_IMG, video } from '../data/images';
+import { video } from '../data/images';
 import { SplitText, Lines } from '../components/TextFx';
 import Reveal from '../components/Reveal';
 import SectionHead from '../components/SectionHead';
@@ -29,7 +29,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hx">
         <div className="hx-photo">
-          <Img n={HERO_IMG} alt={t(brand.short)} eager />
+          <img src="/images/9.jpg" alt={t(brand.short)} fetchPriority="high" />
         </div>
         <div className="container">
           <div className="hx-txt">

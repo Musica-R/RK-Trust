@@ -159,7 +159,7 @@ export const about = {
   ],
   execLabel: b('Executive committee members', 'എക്സിക്യൂട്ടീവ് കമ്മിറ്റി അംഗങ്ങൾ'),
   exec: [
-    { n: b('D. Vanarajan', 'ഡി. വാനരാജൻ'), p: '9446250500' },
+    { n: b('D. Vanarajan', 'ഡി. വനരാജൻ'), p: '9446250500' },
     { n: b('K. Sisupalan', 'ശിശുപാലൻ കെ.'), p: '9447092796' },
     { n: b('G. V. Rangaraman', 'രംഗരാമൻ ജി. വി.'), p: '9447197453' },
     { n: b('Mrs. M. Soumya', 'ശ്രീമതി. സൗമ്യ എം.'), p: '9539935769' },
