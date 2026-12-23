@@ -1,7 +1,7 @@
-import { FaUtensilSpoon, FaBed, FaHammer, FaRupeeSign } from 'react-icons/fa';
+import { FaUtensilSpoon, FaBed, FaHammer, FaRupeeSign, FaCheckCircle } from 'react-icons/fa';
 import { useLang } from '../context/LangContext';
 import { donate, home } from '../data/content';
-import { supporters } from '../data/site';
+import { bank, supporters } from '../data/site';
 import PageHero from '../components/PageHero';
 import SectionHead from '../components/SectionHead';
 import Reveal from '../components/Reveal';
@@ -39,6 +39,12 @@ export default function Donate() {
             <Reveal className="eyebrow">{t(donate.bankTag)}</Reveal>
             <SplitText as="h2" text={t(donate.bankTitle)} />
             <Lines text={t(donate.bankText)} className="lead" />
+            <h3>{t(donate.annaTitle)}</h3>
+            <ul className="checks">{donate.annaRules.map((r, i) => <li key={i}><FaCheckCircle />{t(r)}</li>)}</ul>
+            <figure style={{ marginTop: 24, maxWidth: 280 }}>
+              <img src="/assets/upi-qr.jpg" alt={`UPI QR code, ${bank.upi}`} loading="lazy" style={{ width: '100%', borderRadius: 12 }} />
+              <figcaption>{t(donate.upiTitle)}<br /><strong style={{ overflowWrap: 'anywhere' }}>{bank.upi}</strong></figcaption>
+            </figure>
           </div>
           <Reveal variant="right"><BankCard /></Reveal>
         </div>

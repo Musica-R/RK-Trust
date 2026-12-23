@@ -1250,7 +1250,7 @@ html[lang=ml] .hero-h {
   content: "";
   position: absolute;
   top: 10px;
-  right: -8px;
+  right: -12px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -1260,7 +1260,7 @@ html[lang=ml] .hero-h {
 
 .tl-i.r::after {
   right: auto;
-  left: -8px
+  left: -12px
 }
 
 .tl-y {
@@ -2163,7 +2163,7 @@ html[lang=ml] .hero-h {
 
   .tl-i::after,
   .tl-i.r::after {
-    left: 4px;
+    left: 0px;
     right: auto
   }
 
@@ -2425,7 +2425,8 @@ html[lang=ml] .hero-h {
   line-height: 1;
   font-weight: 700;
   color: var(--primary);
-  font-variant-numeric: lining-nums; /* full-height digits instead of old-style small ones */
+  font-variant-numeric: lining-nums;
+  /* full-height digits instead of old-style small ones */
 }
 
 /* the Counter renders the number inside a <span>; stop it inheriting the label style */
@@ -2439,7 +2440,7 @@ html[lang=ml] .hero-h {
 }
 
 /* only the label under the number */
-.stats .stat > span {
+.stats .stat>span {
   margin-top: 10px;
   font-size: 15px;
 }
@@ -2448,7 +2449,8 @@ html[lang=ml] .hero-h {
   .stats .stat strong {
     font-size: 34px;
   }
-  .stats .stat > span {
+
+  .stats .stat>span {
     font-size: 13.5px;
   }
 }
@@ -2535,8 +2537,15 @@ html[lang=ml] .hero-h {
   box-shadow: 0 8px 24px -18px rgba(16, 62, 98, .55);
   border-bottom: 3px solid var(--accent);
 }
-.nav::before { display: none; }
-.nav .container { width: min(1340px, 94%); }
+
+.nav::before {
+  display: none;
+}
+
+.nav .container {
+  width: min(1340px, 94%);
+}
+
 .brand-logo {
   flex: none;
   width: 64px;
@@ -2545,23 +2554,65 @@ html[lang=ml] .hero-h {
   border-radius: 50%;
   background: #fff;
 }
-.nav .brand-t b { color: var(--head); font-size: 17px; }
-.nav .brand-t small { color: var(--muted); opacity: 1; }
-.nav .menu a:not(.btn):hover { background: var(--tint); }
-.nav .menu a.active { background: var(--primary); color: #fff; }
-.nav .lang { background: var(--tint); }
-.nav .lang button.on { color: #fff; }
+
+.nav .brand-t b {
+  color: var(--head);
+  font-size: 17px;
+}
+
+.nav .brand-t small {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.nav .menu a:not(.btn):hover {
+  background: var(--tint);
+}
+
+.nav .menu a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.nav .lang {
+  background: var(--tint);
+}
+
+.nav .lang button.on {
+  color: #fff;
+}
 
 @media (max-width: 1024px) {
-  .nav .menu { color: #fff; }
-  .nav .menu a:not(.btn):hover { background: rgba(255, 255, 255, .14); }
-  .burger[aria-expanded="true"] { color: #fff; }
+  .nav .menu {
+    color: #fff;
+  }
+
+  .nav .menu a:not(.btn):hover {
+    background: rgba(255, 255, 255, .14);
+  }
+
+  .burger[aria-expanded="true"] {
+    color: #fff;
+  }
 }
+
 @media (max-width: 600px) {
-  .nav .nav-donate { display: none; }
-  .brand-logo { width: 52px; height: 52px; }
-  .nav .brand-t b { font-size: 14px; }
-  .nav .brand-t small { display: none; }
+  .nav .nav-donate {
+    display: none;
+  }
+
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nav .brand-t b {
+    font-size: 14px;
+  }
+
+  .nav .brand-t small {
+    display: none;
+  }
 }
 
 /* ---------- Home hero: blue panel + edge-to-edge photo ---------- */
@@ -2574,6 +2625,7 @@ html[lang=ml] .hero-h {
   background: linear-gradient(150deg, var(--primary-dk), var(--deep));
   color: #fff;
 }
+
 .hx-photo {
   position: absolute;
   top: 0;
@@ -2581,6 +2633,7 @@ html[lang=ml] .hero-h {
   bottom: 0;
   width: 52%;
 }
+
 .hx-photo img,
 .hx-photo .img-fb {
   width: 100%;
@@ -2588,6 +2641,7 @@ html[lang=ml] .hero-h {
   object-fit: cover;
   object-position: center;
 }
+
 /* soft blend between the photo and the blue panel */
 .hx-photo::after {
   content: "";
@@ -2595,16 +2649,36 @@ html[lang=ml] .hero-h {
   inset: 0;
   background: linear-gradient(90deg, #0b2c44 0%, rgba(11, 44, 68, 0) 32%);
 }
-.hx-txt { position: relative; max-width: 45%; }
-.hx .hx-h { color: #fff; font-size: clamp(42px, 5.2vw, 76px); }
-html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3; }
-.hx-p { margin-top: 22px; font-size: 18px; color: #dcebf6; max-width: 48ch; }
+
+.hx-txt {
+  position: relative;
+  max-width: 45%;
+}
+
+.hx .hx-h {
+  color: #fff;
+  font-size: clamp(42px, 5.2vw, 76px);
+}
+
+html[lang=ml] .hx .hx-h {
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.3;
+}
+
+.hx-p {
+  margin-top: 22px;
+  font-size: 18px;
+  color: #dcebf6;
+  max-width: 48ch;
+}
+
 .hx-motto {
   margin-top: 34px;
   padding-left: 16px;
   border-left: 4px solid var(--lotus);
   color: #cbdfee;
 }
+
 .hx-motto b {
   display: block;
   font-family: var(--serif);
@@ -2618,16 +2692,21 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
     min-height: 0;
     padding: 82px 0 110px;
   }
+
   .hx-photo {
     position: relative;
     width: 100%;
     height: clamp(260px, 68vw, 480px);
     margin-bottom: 24px;
   }
+
   .hx-photo::after {
     background: linear-gradient(0deg, #0c3a59 0%, rgba(12, 58, 89, 0) 28%);
   }
-  .hx-txt { max-width: 100%; }
+
+  .hx-txt {
+    max-width: 100%;
+  }
 }
 
 /* ---------- Home services: photo in the centre ---------- */
@@ -2638,7 +2717,11 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
   gap: 40px;
   align-items: center;
 }
-.ring > * { min-width: 0; }
+
+.ring>* {
+  min-width: 0;
+}
+
 .ring-photo {
   grid-area: photo;
   width: 100%;
@@ -2650,13 +2733,38 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
   outline-offset: 10px;
   box-shadow: var(--sh);
 }
+
 .ring-photo img,
-.ring-photo .img-fb { width: 100%; height: 100%; object-fit: cover; }
-.ring-l { grid-area: left; }
-.ring-r { grid-area: right; }
-.ring-side { display: grid; gap: 44px; }
-.ring-item { display: flex; gap: 18px; align-items: flex-start; }
-.ring-l .ring-item { flex-direction: row-reverse; text-align: right; }
+.ring-photo .img-fb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ring-l {
+  grid-area: left;
+}
+
+.ring-r {
+  grid-area: right;
+}
+
+.ring-side {
+  display: grid;
+  gap: 44px;
+}
+
+.ring-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.ring-l .ring-item {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
 .ring-ic {
   flex: none;
   width: 54px;
@@ -2668,25 +2776,47 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
   color: #fff;
   font-size: 22px;
 }
-.ring-item h3 { margin-bottom: 4px; }
-.ring-item p { color: var(--muted); font-size: 15px; }
+
+.ring-item h3 {
+  margin-bottom: 4px;
+}
+
+.ring-item p {
+  color: var(--muted);
+  font-size: 15px;
+}
 
 @media (max-width: 1024px) {
   .ring {
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "photo photo" "left right";
   }
-  .ring-photo { max-width: 360px; justify-self: center; }
-  .ring-l .ring-item { flex-direction: row; text-align: left; }
+
+  .ring-photo {
+    max-width: 360px;
+    justify-self: center;
+  }
+
+  .ring-l .ring-item {
+    flex-direction: row;
+    text-align: left;
+  }
 }
+
 @media (max-width: 640px) {
   .ring {
     grid-template-columns: 1fr;
     grid-template-areas: "photo" "left" "right";
     gap: 32px;
   }
-  .ring-photo { max-width: 260px; }
-  .ring-side { gap: 32px; }
+
+  .ring-photo {
+    max-width: 260px;
+  }
+
+  .ring-side {
+    gap: 32px;
+  }
 }
 
 /* ---------- Home "Life at Mathrusadanam" mosaic ---------- */
@@ -2697,13 +2827,18 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
   align-items: end;
   margin-bottom: 44px;
 }
-.life-head > * { min-width: 0; }
+
+.life-head>* {
+  min-width: 0;
+}
+
 .life-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   grid-auto-rows: 250px;
   gap: 16px;
 }
+
 .life-tile {
   position: relative;
   min-width: 0;
@@ -2711,9 +2846,19 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
   border-radius: 20px;
   background: var(--char2);
 }
-.life-big { grid-row: span 2; border-radius: 180px 20px 20px 20px; }
+
+.life-big {
+  grid-row: span 2;
+  border-radius: 180px 20px 20px 20px;
+}
+
 .life-tile img,
-.life-tile .img-fb { width: 100%; height: 100%; object-fit: cover; }
+.life-tile .img-fb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .life-tile figcaption {
   position: absolute;
   left: 0;
@@ -2728,13 +2873,33 @@ html[lang=ml] .hx .hx-h { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.3;
 }
 
 @media (max-width: 900px) {
-  .life-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 32px; }
-  .life-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; gap: 10px; }
-  .life-big { grid-column: span 2; border-radius: 110px 20px 20px 20px; }
+  .life-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .life-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 180px;
+    gap: 10px;
+  }
+
+  .life-big {
+    grid-column: span 2;
+    border-radius: 110px 20px 20px 20px;
+  }
 }
+
 @media (max-width: 480px) {
-  .life-grid { grid-auto-rows: 150px; }
-  .life-tile figcaption { padding: 28px 10px 10px; font-size: 12px; }
+  .life-grid {
+    grid-auto-rows: 150px;
+  }
+
+  .life-tile figcaption {
+    padding: 28px 10px 10px;
+    font-size: 12px;
+  }
 }
 
 /* =========================================================
@@ -2898,5 +3063,181 @@ table {
   .btn-row>*,
   .btn {
     max-width: 100%
+  }
+}
+
+/* ───── Committee phone numbers ───── */
+.gov a {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  border-bottom: 1px solid rgba(255, 255, 255, .45)
+}
+
+.gov a:hover {
+  border-bottom-color: #fff
+}
+
+.gov-box ul {
+  list-style: none
+}
+
+.gov-box ul li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tint);
+  line-height: 1.55;
+  min-width: 0
+}
+
+.gov-box li a {
+  display: inline-block;
+  padding: 2px 0;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600
+}
+
+.gov-box li a:hover {
+  color: var(--accent);
+  text-decoration: underline
+}
+
+.gov a:focus-visible,
+.gov-box li a:focus-visible {
+  outline: 2px solid var(--lotus);
+  outline-offset: 3px
+}
+
+/* ───── Annadanam rules and UPI QR (Donate page) ───── */
+.copy h3 {
+  margin-top: 32px;
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--head)
+}
+
+.copy h3+.checks {
+  margin-top: 14px;
+  list-style: none
+}
+
+.copy figure {
+  padding: 12px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--sh)
+}
+
+.copy figcaption {
+  padding: 10px 4px 2px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted)
+}
+
+.copy figcaption strong {
+  color: var(--ink)
+}
+
+@media (max-width:768px) {
+  .copy figure {
+    margin-left: auto;
+    margin-right: auto
+  }
+}
+
+/* ───── Inauguration (About page) ───── */
+.inaug {
+  max-width: 640px;
+  margin: 0 auto
+}
+
+.inaug h2 {
+  margin: 4px 0 8px
+}
+
+.inaug-by {
+  color: var(--muted)
+}
+
+.inaug-date {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--primary)
+}
+
+.inaug-motto {
+  margin: 16px 0 16px;
+  font-family: var(--serif);
+  font-size: 34px;
+  color: var(--accent)
+}
+
+.inaug-g {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto
+}
+
+.inaug-g figure {
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: var(--sh)
+}
+
+.inaug-ph {
+  aspect-ratio: 4 / 3
+}
+
+.inaug-ph>* {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.inaug-g figure {
+  position: relative
+}
+
+.inaug-g figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 36px 12px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+  color: #fff;
+  line-height: 1.35
+}
+
+.inaug-g figcaption b,
+.inaug-g figcaption span {
+  display: block
+}
+
+.inaug-g figcaption b {
+  font-size: 15px
+}
+
+.inaug-g figcaption span {
+  font-size: 12px
+}
+
+@media (max-width:640px) {
+  .inaug-g {
+    grid-template-columns: 1fr
   }
 }

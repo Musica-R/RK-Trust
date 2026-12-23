@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaHandHoldingHeart, FaLandmark } from 'react-icons/fa';
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaHandHoldingHeart, FaLandmark, FaInstagram } from 'react-icons/fa';
 import { FiArrowRight } from 'react-icons/fi';
 import { useLang } from '../context/LangContext';
 import { brand, ui, footer, home } from '../data/content';
@@ -43,6 +43,7 @@ export default function Footer() {
           <div className="ft-soc">
             <a href={`tel:+91${contact.phones[0]}`} aria-label="Call"><FaPhoneAlt /></a>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
+            <a href={contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
             <a href={`mailto:${contact.email}`} aria-label="Email"><FaEnvelope /></a>
             <a href={contact.mapLink} target="_blank" rel="noreferrer" aria-label="Map"><FaMapMarkerAlt /></a>
           </div>

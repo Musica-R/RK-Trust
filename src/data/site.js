@@ -7,6 +7,7 @@ export const contact = {
     ml: 'പാളയം റോഡ്, കല്ലേക്കാട്, പാലക്കാട്, കേരളം 678006',
   },
   whatsapp: 'https://wa.me/919447775408',
+  instagram: 'https://www.instagram.com/rktrustmathrusadanam/',
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Radha+Krishna+Public+Charitable+Trust+Kallekkad+Palakkad',
   mapEmbed: 'https://www.google.com/maps?q=Mathrusadanam+Kallekkad+Palakkad&output=embed',
 };
@@ -14,6 +15,7 @@ export const contact = {
 export const bank = {
   name: { en: 'Radhakrishna Public Charitable Trust', ml: 'രാധാകൃഷ്ണ പബ്ലിക് ചാരിറ്റബിൾ ട്രസ്റ്റ്' },
   account: '1443101020031',
+  upi: '92129607020031@cnrb',
   ifsc: 'CNRB0001443',
   bank: { en: 'Canara Bank', ml: 'കാനറ ബാങ്ക്' },
   branch: { en: 'Kallekkad Branch', ml: 'കല്ലേക്കാട് ശാഖ' },
