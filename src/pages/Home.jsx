@@ -106,6 +106,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ANNAM BRAHMA: banana leaf banner, after "How we care" */}
+      <section className="annam">
+        <div className="container">
+          <Reveal variant="zoom" className="annam-leaf">
+            <span className="annam-seal" aria-hidden="true"><FaUtensils /></span>
+            <div className="annam-body">
+              <h2 className="annam-title">{t({ en: 'Annam Brahma', ml: 'അന്നം ബ്രഹ്മം' })}</h2>
+              <p className="annam-mean">{t({ en: 'Food is divine', ml: 'അന്നം ദൈവമാണ്' })}</p>
+              <p className="annam-text">{t({ en: 'Sponsor one day of Annadanam for ₹5,000.', ml: '₹5,000 നൽകി ഒരു ദിവസത്തെ അന്നദാനം ഏറ്റെടുക്കാം.' })}</p>
+            </div>
+            <Link to="/donate" className="btn annam-btn"><FaHandHoldingHeart /> {t({ en: 'Sponsor Annadanam', ml: 'അന്നദാനം നൽകാം' })}</Link>
+          </Reveal>
+        </div>
+      </section>
+
       <Marquee className="green-band" items={[t(brand.motto), t(brand.mottoMean)]} speed={42} />
 
       {/* LIFE: photo mosaic */}

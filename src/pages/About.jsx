@@ -17,7 +17,6 @@ const opening = {
     ml: 'ബഹുമാനപ്പെട്ട കേന്ദ്ര കൃഷി-കർഷക ക്ഷേമ സഹമന്ത്രി, ഭാരത സർക്കാർ',
   },
   date: { en: 'Date: 21-01-2017', ml: 'തീയതി: 21-01-2017' },
-  caption: { en: 'Annam Brahma', ml: 'അന്നം ബ്രഹ്മം' },
   photos: ["/images/13.jpeg", "/images/14.jpeg"],
   people: [
     { name: { en: 'Sri. Sudarsan Bhagath', ml: 'ശ്രീ. സുദർശൻ ഭഗത്' }, role: { en: 'Hon’ble Minister of State', ml: 'ബഹുമാനപ്പെട്ട കേന്ദ്ര സഹമന്ത്രി' } },
@@ -25,16 +24,11 @@ const opening = {
   ],
 };
 
-const sponsor = {
-  title: { en: 'Sound System Sponsor', ml: 'സൗണ്ട് സിസ്റ്റം സ്പോൺസർ' },
-  name: { en: 'Sri. Madhavan Kalpathy', ml: 'ശ്രീ. മാധവൻ കൽപ്പാത്തി' },
-};
-
 export default function About() {
   const { t } = useLang();
   return (
     <>
-      <PageHero title={about.hero} sub={about.heroSub} bg={HERO_IMG} />
+      <PageHero title={about.hero} sub={about.heroSub} bg="/images/12.jpg" />
 
       <section className="sec">
         <div className="container split2">
@@ -78,18 +72,21 @@ export default function About() {
             <p>{t(opening.role)}</p>
             <p className="inaug-date">{t(opening.date)}</p>
           </Reveal>
-          <h3 className="inaug-motto">{t(opening.caption)}</h3>
           <div className="inaug-g">
-            {opening.photos.map((src, i) => (
-              <Reveal as="figure" key={src} delay={i * 100}>
-                <div className="inaug-ph"><img src={src} loading="lazy" alt={opening.people.map((p) => `${t(p.name)}, ${t(p.role)}`).join(' & ')} /></div>
-                <figcaption>
-                  {opening.people.map((p) => (
-                    <p key={p.name.en}><b>{t(p.name)}</b><span>{t(p.role)}</span></p>
-                  ))}
-                </figcaption>
-              </Reveal>
-            ))}
+            {opening.photos.map((src, i) => {
+              // Shafi Parambil is not listed under the second photo
+              const people = i === 1 ? opening.people.filter((p) => p.name.en !== 'Shafi Parambil') : opening.people;
+              return (
+                <Reveal as="figure" key={src} delay={i * 100}>
+                  <div className="inaug-ph"><img src={src} loading="lazy" alt={people.map((p) => `${t(p.name)}, ${t(p.role)}`).join(' & ')} /></div>
+                  <figcaption>
+                    {people.map((p) => (
+                      <p key={p.name.en}><b>{t(p.name)}</b><span>{t(p.role)}</span></p>
+                    ))}
+                  </figcaption>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -125,10 +122,6 @@ export default function About() {
               <ul className="two">{about.exec.map((m) => <li key={m.p}>{t(m.n)}<br /><a href={`tel:+91${m.p}`}>{m.p}</a></li>)}</ul>
             </Reveal>
           </div>
-          <Reveal className="gov-box" style={{ width: 'fit-content', maxWidth: '100%', margin: '20px auto 0 0', padding: '14px 22px', borderRadius: 16, textAlign: 'left' }}>
-            <p style={{ fontSize: 12, color: 'var(--muted)' }}>{t(sponsor.title)}</p>
-            <p style={{ fontSize: 14, fontWeight: 600 }}>{t(sponsor.name)}</p>
-          </Reveal>
         </div>
       </section>
     </>

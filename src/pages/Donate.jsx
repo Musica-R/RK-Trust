@@ -11,11 +11,16 @@ import Marquee from '../components/Marquee';
 
 const wayIcons = { meal: FaUtensilSpoon, room: FaBed, build: FaHammer, money: FaRupeeSign };
 
+const soundSystemGift = {
+  i: { en: 'Sound system', ml: 'സൗണ്ട് സിസ്റ്റം' },
+  f: { en: 'Sri. Madhavan Kalpathy', ml: 'ശ്രീ. മാധവൻ കൽപ്പാത്തി' },
+};
+
 export default function Donate() {
   const { t } = useLang();
   return (
     <>
-      <PageHero title={donate.hero} sub={donate.heroSub} bg={21} />
+      <PageHero title={donate.hero} sub={donate.heroSub} bg="/assets/don.jpeg" />
 
       <section className="sec">
         <div className="container">
@@ -54,7 +59,7 @@ export default function Donate() {
         <div className="container">
           <SectionHead tag={t(donate.giftsTag)} title={t(donate.giftsTitle)} />
           <div className="gift-g">
-            {donate.gifts.map((g, i) => (
+            {[...donate.gifts, soundSystemGift].map((g, i) => (
               <Reveal className="gift" key={i} delay={(i % 3) * 90}><b>{t(g.i)}</b><span>{t(g.f)}</span></Reveal>
             ))}
           </div>

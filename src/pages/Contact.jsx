@@ -13,8 +13,17 @@ export default function Contact() {
   const on = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = (e) => {
     e.preventDefault();
-    const body = `${f.msg}\n\n${f.name}\n${f.tel}\n${f.email}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(t(c.subject))}&body=${encodeURIComponent(body)}`;
+    const text = [
+      t(c.subject),
+      '',
+      `${t(c.name)}: ${f.name}`,
+      `${t(c.tel)}: ${f.tel}`,
+      f.email && `${t(c.email)}: ${f.email}`,
+      '',
+      f.msg,
+    ].filter((line, i) => i !== 4 || line).join('\n');
+    // contact.whatsapp is https://wa.me/919447775408 (see data/site.js)
+    window.open(`${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
   return (
     <>
@@ -36,7 +45,7 @@ export default function Contact() {
               <input required placeholder={t(c.name)} aria-label={t(c.name)} value={f.name} onChange={on('name')} />
               <div className="two"><input required type="tel" placeholder={t(c.tel)} aria-label={t(c.tel)} value={f.tel} onChange={on('tel')} /><input type="email" placeholder={t(c.email)} aria-label={t(c.email)} value={f.email} onChange={on('email')} /></div>
               <textarea required rows="5" placeholder={t(c.msg)} aria-label={t(c.msg)} value={f.msg} onChange={on('msg')} />
-              <button type="submit" className="btn btn-green">{t(c.send)}</button>
+              <button type="submit" className="btn btn-green"><FaWhatsapp /> {t(c.send)}</button>
             </form>
           </Reveal>
         </div>

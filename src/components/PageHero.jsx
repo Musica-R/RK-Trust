@@ -8,7 +8,9 @@ export default function PageHero({ title, sub, bg = 5 }) {
   const { t } = useLang();
   return (
     <section className="phero">
-      <Img n={bg} alt="" className="phero-bg" eager hideOnError />
+      {typeof bg === 'string'
+        ? <img src={bg} alt="" className="phero-bg" />
+        : <Img n={bg} alt="" className="phero-bg" eager hideOnError />}
       <div className="phero-shade" />
       <div className="container phero-in">
         <nav className="crumb" aria-label="Breadcrumb"><Link to="/">{t(ui.home)}</Link><span>/</span><b>{t(title)}</b></nav>

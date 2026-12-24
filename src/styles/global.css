@@ -3155,3 +3155,117 @@ table {
     max-width: 100%
   }
 }
+/* ───────── ANNAM BRAHMA (home) ───────── */
+.annam {
+  padding: 48px 0;
+  background: var(--paper);
+}
+
+.annam-leaf {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 44px;
+  color: #fff;
+  border-radius: 72px 16px;
+  background: radial-gradient(circle at 15% 20%, #4c9a3f, #1e6431 45%, #0d3b21);
+  box-shadow: var(--sh);
+}
+
+/* leaf veins */
+.annam-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(105deg, transparent 0 18px, rgba(255, 255, 255, .06) 18px 20px);
+}
+
+/* thin gold frame */
+.annam-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 194, 26, .65);
+  border-radius: 64px 10px;
+  pointer-events: none;
+}
+
+.annam-seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-size: 28px;
+  color: var(--deep);
+  background: radial-gradient(circle at 35% 30%, #ffe58a, var(--lotus) 60%, #d99a00);
+  box-shadow: 0 0 0 6px rgba(255, 194, 26, .2);
+}
+
+.annam-body {
+  flex: 1;
+}
+
+.annam-leaf .annam-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.15;
+  color: var(--lotus);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+
+.annam-mean {
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.annam-text {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #dcefdc;
+}
+
+.annam-leaf .annam-btn {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  background: var(--lotus);
+  color: var(--deep);
+}
+
+.annam-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .annam {
+    padding: 36px 0;
+  }
+
+  .annam-leaf {
+    flex-direction: column;
+    gap: 16px;
+    padding: 34px 24px;
+    text-align: center;
+    border-radius: 56px 14px;
+  }
+
+  .annam-leaf::after {
+    border-radius: 48px 9px;
+  }
+
+  .annam-seal {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+}
