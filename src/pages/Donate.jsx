@@ -44,6 +44,11 @@ export default function Donate() {
             <Reveal className="eyebrow">{t(donate.bankTag)}</Reveal>
             <SplitText as="h2" text={t(donate.bankTitle)} />
             <Lines text={t(donate.bankText)} className="lead" />
+            <p>
+              <strong>{t({ en: 'Trust Registration No.', ml: 'ട്രസ്റ്റ് രജിസ്ട്രേഷൻ നമ്പർ' })}:</strong> 127/IV/2014
+              <br />
+              <strong>{t({ en: 'Building No.', ml: 'കെട്ടിട നമ്പർ' })}:</strong> 2/752
+            </p>
             <h3>{t(donate.annaTitle)}</h3>
             <ul className="checks">{donate.annaRules.map((r, i) => <li key={i}><FaCheckCircle />{t(r)}</li>)}</ul>
             <figure style={{ marginTop: 24, maxWidth: 280 }}>

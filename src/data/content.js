@@ -288,14 +288,21 @@ export const donate = {
   bankText: b('Please write to us or call after you donate so we can send your receipt and 80G certificate.', 'സംഭാവന നൽകിയ ശേഷം രസീതും 80G സർട്ടിഫിക്കറ്റും ലഭിക്കാൻ ഞങ്ങളെ വിളിക്കുകയോ ഇമെയിൽ അയയ്ക്കുകയോ ചെയ്യുക.'),
   giftsTag: b('In 2025-26 we received', '2025-26-ൽ ലഭിച്ച സഹായം'),
   giftsTitle: b('Gifts that made daily life easier', 'ദൈനംദിന ജീവിതം എളുപ്പമാക്കിയ സമ്മാനങ്ങൾ'),
-  gifts: [
+   gifts: [
     { i: b('Washing machine (LG)', 'വാഷിംഗ് മെഷീൻ (LG)'), f: AVAS_FOUNDATION },
     { i: b('Deep freezer and inverter battery', 'ഡീപ് ഫ്രീസറും ഇൻവെർട്ടർ ബാറ്ററിയും'), f: AVAS_FOUNDATION },
     { i: b('Heavy-duty grinder and mixer-grinder', 'ഹെവി ഡ്യൂട്ടി ഗ്രൈൻഡറും മിക്സിയും'), f: AVAS_FOUNDATION },
     { i: b('Steel vessels, cooker and non-stick cookware', 'സ്റ്റീൽ പാത്രങ്ങൾ, കുക്കർ, നോൺസ്റ്റിക്'), f: AVAS_FOUNDATION },
     { i: b('10 plastic chairs, steel bucket, iron stool', '10 പ്ലാസ്റ്റിക് ചെയർ, സ്റ്റീൽ ബക്കറ്റ്, ഇരുമ്പ് സ്റ്റൂൾ'), f: AVAS_FOUNDATION },
+    { i: b('Television', 'ടെലിവിഷൻ'), f: AVAS_FOUNDATION },
     { i: b('Cupboard', 'അലമാര'), f: b('Purushothaman Nair, Pirayiri', 'പുരുഷോത്തമൻ നായർ, പിരായിരി') },
     { i: b('Iron swing', 'ഇരുമ്പ് ഊഞ്ഞാൽ'), f: b('Saji Master, Railway Nagar, Palakkad', 'സജി മാസ്റ്റർ, റെയിൽവേ നഗർ, പാലക്കാട്') },
+    { i: b('6 beds for the new ICU block', 'പുതിയ ICU ബ്ലോക്കിലേക്ക് 6 കട്ടിൽ'), f: b('Dr. G. Madhava Warrier (Retired Professor, Government Victoria College) and Chandrika Teacher, Palakkad', 'ഡോ. ജി. മാധവ വാര്യർ (റിട്ട. പ്രൊഫസർ, ഗവ. വിക്ടോറിയ കോളേജ്), ചന്ദ്രിക ടീച്ചർ, പാലക്കാട്') },
+    { i: b('Air conditioning', 'എയർ കണ്ടീഷണർ'), f: b('Sri. Chandrasekharan Master', 'ശ്രീ. ചന്ദ്രശേഖരൻ മാസ്റ്റർ') },
+    { i: b('Television and pressure cooker', 'ടെലിവിഷനും പ്രഷർ കുക്കറും'), f: b('Balachandran, Pirayiri', 'ബാലചന്ദ്രൻ, പിരായിരി') },
+    { i: b('Wooden temple and portable PA amplifier', 'വുഡൻ ടെമ്പിളും പോർട്ടബിൾ പി.എ. ആംപ്ലിഫയറും'), f: b('Madhavan, Manalmantha, Kalpathy', 'മാധവൻ, മണൽമന്ത, കൽപ്പാത്തി') },
+    { i: b('Water heater', 'വാട്ടർ ഹീറ്റർ'), f: b('Ashok Kumar, Coimbatore', 'അശോക് കുമാർ, കോയമ്പത്തൂർ') },
+    { i: b('Air conditioner', 'എയർ കണ്ടീഷണർ'), f: b('P.K. Das Hospital, Vaniamkulam', 'പി.കെ. ദാസ് ഹോസ്പിറ്റൽ, വാണിയംകുളം') },
   ],
   monthlyLabel: b('Monthly contributors', 'മാസംതോറും സംഭാവന നൽകുന്നവർ'),
   monthly: [
