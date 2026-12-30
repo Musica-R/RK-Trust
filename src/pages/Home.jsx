@@ -218,7 +218,16 @@ export default function Home() {
       {/* SUPPORTERS */}
       <section className="sec sand slim">
         <div className="container"><SectionHead tag={t(home.supTag)} title={t(home.supTitle)} /></div>
-        <Marquee className="sup" items={supporters.map((x) => t(x))} speed={60} />
+        <div className="container">
+          <ul className="sup-list">
+            {supporters.map((x, i) => (
+              <Reveal as="li" key={x.en} delay={(i % 3) * 90}>
+                <FaSpa aria-hidden="true" />
+                <span>{t(x)}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );

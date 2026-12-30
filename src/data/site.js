@@ -48,7 +48,7 @@ export const supporters = [
   s('Vihan Naisha Chandrakala Shah', 'വിഹാൻ നൈഷ ചന്ദ്രകല ഷാ'),
   s('Purushothaman Nair', 'പുരുഷോത്തമൻ നായർ'),
   s('Saji Master', 'സജി മാസ്റ്റർ'),
-  s('RIHNE Biogenics Pvt. Ltd.', 'റിഹ്നെ ബയോജെനിക്സ് പ്രൈ. ലിമിറ്റഡ്'),
+  s('RHINE Biogenics Pvt. Ltd.', 'റൈൻ ബയോജെനിക്സ് പ്രൈ. ലിമിറ്റഡ്'),
 ];
 
 // Finds the { en, ml } pair for an English donor name; falls back to the plain text
